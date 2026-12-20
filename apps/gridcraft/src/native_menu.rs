@@ -32,6 +32,7 @@ fn tree() -> Vec<(&'static str, Vec<Entry>)> {
                 ("Print…", "file.print", Some("CMD+P")),
                 ("-", "", None),
                 ("Properties…", "dialog:backstage:info", None),
+                ("Options…", "dialog:options", None),
             ],
         ),
         (
@@ -400,6 +401,17 @@ mod tests {
         let item = file.iter().find(|e| e.0 == "Export as PDF…").expect("Export as PDF… in the File menu");
         assert_eq!(item.1, "file.exportPdf");
         assert!(gridcraft_engine::find_command("file.exportPdf").is_some());
+    }
+
+    #[test]
+    fn file_menu_options_opens_the_settings_page() {
+        let tree = super::tree();
+        let (_, file) = tree.iter().find(|(title, _)| *title == "File").expect("File menu");
+        let item = file.iter().find(|e| e.0 == "Options…").expect("Options… in the File menu");
+        assert_eq!(item.1, "dialog:options");
+        let mut app = super::SheetApp::new(gridcraft_engine::Session::new(), Default::default());
+        app.open_dialog("options", serde_json::json!({}));
+        assert_eq!(app.backstage.as_ref().map(|b| b.page.id()), Some("options"));
     }
 
     #[test]
