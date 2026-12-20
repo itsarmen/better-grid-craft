@@ -118,6 +118,8 @@ pub struct UiState {
     pub system_theme: bool,
     pub ribbon_tab: String,
     pub ribbon_collapsed: bool,
+    /// Draw the custom title bar with AutoSave, quick commands, search and the account control.
+    pub title_bar: bool,
     pub formula_bar_expanded: bool,
     /// Lines the expanded formula bar shows: the height its bottom edge was last dragged to.
     /// Expanding it again (the chevron, Ctrl+Shift+U) returns to that height.
@@ -179,6 +181,7 @@ impl Default for UiState {
             system_theme: false,
             ribbon_tab: "Home".into(),
             ribbon_collapsed: false,
+            title_bar: true,
             formula_bar_expanded: false,
             formula_bar_lines: formula_bar::MAX_LINES,
             status_bar: true,

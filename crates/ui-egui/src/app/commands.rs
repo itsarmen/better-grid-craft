@@ -311,6 +311,10 @@ impl SheetApp {
                 self.ui.animations = p.get("on").and_then(Json::as_bool).unwrap_or(!self.ui.animations);
                 Ok(json!({"on": self.ui.animations}))
             }
+            "view.titleBar" => {
+                self.ui.title_bar = p.get("on").and_then(Json::as_bool).unwrap_or(!self.ui.title_bar);
+                Ok(json!({"on": self.ui.title_bar}))
+            }
             "options.autoComplete" => {
                 self.ui.autocomplete = p.get("on").and_then(Json::as_bool).unwrap_or(!self.ui.autocomplete);
                 Ok(json!({"on": self.ui.autocomplete}))

@@ -14,6 +14,12 @@ pub(super) fn options(app: &mut SheetApp, ui: &mut Ui) {
     section(ui, lang, "Options|General");
     general_options(app, ui, lang);
     ui.add_space(6.0);
+    if app.chrome.title_bar {
+        let mut title_bar = app.ui.title_bar;
+        if ui.checkbox(&mut title_bar, lang.tr("Show title bar")).changed() {
+            app.run_or_alert("view.titleBar", json!({"on": title_bar}));
+        }
+    }
     let mut formula_bar = app.session.prefs.formula_bar;
     if ui.checkbox(&mut formula_bar, lang.tr("Show formula bar")).changed() {
         app.run_or_alert("view.formulaBar", json!({"on": formula_bar}));

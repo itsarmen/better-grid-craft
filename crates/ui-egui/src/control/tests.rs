@@ -51,6 +51,17 @@ fn oversized_pointer_requests_are_refused_and_leave_the_queue_alone() {
 }
 
 #[test]
+fn title_bar_preference_controls_the_command_and_is_persisted() {
+    let mut app = test_app();
+    assert!(app.ui.title_bar);
+    assert_eq!(app.run("view.titleBar", json!({"on": false})).unwrap(), json!({"on": false}));
+    assert!(!app.ui.title_bar);
+    let saved = serde_json::from_str::<crate::UiState>(&serde_json::to_string(&app.ui).unwrap()).unwrap();
+    assert!(!saved.title_bar);
+    assert_eq!(app.run("view.titleBar", json!({})).unwrap(), json!({"on": true}));
+}
+
+#[test]
 fn print_command_discovery_documents_settings_and_submission() {
     let mut session = gridcraft_engine::Session::new();
     session.new_workbook();
